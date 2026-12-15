@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desbloqueio do Terminal — da conversa no chat à IA que trabalha por você</title>
+<meta name="description" content="O chat só responde. O terminal e os agentes executam. Entenda a oficina de IA (motores, ferramentas e mecânicos) e a escada de 5 degraus para automatizar os seus negócios.">
+<meta property="og:title" content="Desbloqueio do Terminal: a IA que trabalha, não só responde">
+<meta property="og:description" content="Entenda a oficina de IA e a escada de 5 degraus de automação, na linguagem de quem dirige o negócio. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/desbloqueio-do-terminal/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/desbloqueio-do-terminal/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/desbloqueio-do-terminal/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/desbloqueio-do-terminal/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.motor{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.motor .mb{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .82rem Sora,sans-serif;line-height:1.3}
+.motor .mb small{font:400 .72rem Inter,sans-serif;color:var(--mut)}
+.motor .mt{border-color:var(--amb)}
+.motor .seta{font:700 1.1rem Sora,sans-serif;color:var(--amb-t)}
+.fimmotor{margin-top:12px;font:600 .82rem Sora,sans-serif;color:var(--mut)}
+.term{background:#0c0c10;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 .78rem/1.7 "JetBrains Mono",ui-monospace,monospace;color:#e9e9ee;min-height:150px}
+.term .tl{margin:0}
+.term .tl.ok{color:#7CE0C6}
+.mec{display:grid;gap:8px;margin-top:6px}
+.mec .cartao{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .82rem Sora,sans-serif;line-height:1.3}
+.mec .cartao small{font:400 .72rem Inter,sans-serif;color:var(--mut)}
+.mec .cartao.cur{border-color:var(--amb)}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🔓 Desbloqueio do Terminal</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">As 3 peças</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Desbloqueio do Terminal</span> <span class="esp">Você dirige a oficina de IA; os agentes são os mecânicos</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">O chat só responde.</span> <span class="l">O terminal faz acontecer.</span> <span class="l">Você dirige a oficina.</span></span>
+</h1>
+<p class="lead">Você já usa ChatGPT e Claude, mas nada roda sozinho: tudo espera você abrir o chat. Esta página mostra a oficina por dentro, com os motores, as ferramentas e os mecânicos (os agentes de IA), para você decidir o que construir e automatizar nos seus negócios sem ficar preso a uma ferramenta só.</p>
+</div>
+<figure class="f2"><img alt="Banner Desbloqueio do Terminal: da conversa no chat à IA que trabalha por você" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#passos">Ver a escada de 5 degraus</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grátis e direto no navegador. Sem programar para entender.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Feita para donos, gerentes e executivos, não para quem programa.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A escada tem 5 degraus (AL1 a AL5), do trabalho manual à IA que roda sozinha.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Cadeado aberto sobre um teclado de computador, símbolo do terminal desbloqueado" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+
+
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer que a IA trabalhe nos seus negócios, e não só responda no chat.</strong> Esta página traz três coisas:</p>
+<ul class="tres-j">
+<li>a visão da oficina: motores, ferramentas e mecânicos, na linguagem de quem dirige;</li>
+<li>a escada de 5 degraus: de fazer tudo sozinho até a IA rodar sozinha, com horário, regra e alarme;</li>
+<li>um pedido para colar na sua IA e descobrir em que degrau está cada tarefa sua.</li>
+</ul>
+<p class="mut">A página é para entender e decidir. Quem constrói cada peça são os mecânicos, que hoje a gente chama de agentes de IA.</p>
+<h2 style="margin-top:44px">O que é desbloquear o terminal</h2>
+<p class="sub">O chat é o balcão da oficina: você pergunta, a IA responde e para. O terminal é a oficina por trás do balcão: é por ele que a IA abre arquivos, roda programas e se conecta às suas ferramentas e sistemas. Desbloquear o terminal é passar do balcão para a oficina, e dali para os agentes.</p>
+
+<p class="analogia"><b>Como no dia a dia:</b> o dono de uma oficina com vários mecânicos não precisa saber consertar cada motor. Ele precisa saber o que são os motores, quais ferramentas existem e quem é especialista em quê. A especialidade fica na mão dos mecânicos. A decisão fica com ele.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dona de empresa na mesa de reunião olhando o notebook" class="quem-img" height="507" loading="lazy" src="assets/quem-dono.jpg" width="760"/>
+<h3>Você é dono ou dona de empresa</h3>
+<p>Você já usa o chat, mas o negócio continua dependendo de pessoas abrindo janelas. Quer saber o que dá para automatizar e o que perguntar a quem constrói.</p>
+<p class="usa">Usa: a escada de 5 degraus</p></article>
+<article class="pub"><img alt="Gerente de área com a equipe vendo um painel de tarefas" class="quem-img" height="507" loading="lazy" src="assets/quem-gerente.jpg" width="760"/>
+<h3>Você gerencia uma equipe ou uma área</h3>
+<p>Você precisa decidir onde a IA entra no trabalho do time, com quem fica a revisão e quando ela pode rodar sozinha.</p>
+<p class="usa">Usa: as 3 peças da oficina</p></article>
+<article class="pub"><img alt="Executivo em uma imersão, anotando em um caderno" class="quem-img" height="507" loading="lazy" src="assets/quem-executivo.jpg" width="760"/>
+<h3>Você é executivo e já usa chat com IA</h3>
+<p>Você sentiu que o chat não basta, mas ainda não sabe o que vem depois dele. Quer o mapa antes de contratar ou de montar um time.</p>
+<p class="usa">Usa: o pedido para a sua IA</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Grade com os cinco degraus da escada de autonomia da IA" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>A escada da autonomia, em 5 degraus</h2>
+<p class="sub">Cada tarefa do seu negócio está num degrau. Quanto mais alto, mais a IA faz sozinha e mais você precisa de terminal, conexões e agentes para sustentar.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>AL1: você faz sozinho</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Faz a tarefa inteira, sem IA. É o ponto de partida de qualquer processo.</p></div>
+<p class="porque"><span>Por quê</span> Conhecer a tarefa por dentro é o que permite, depois, explicar a um mecânico o que ele deve fazer.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>AL2: a IA ajuda</h3></header>
+<div class="quem"><span class="tag prog">A IA</span><p>Responde e sugere, no chat.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Decide e executa.</p></div>
+<p class="porque"><span>Por quê</span> É onde a maioria está hoje. Útil, mas tudo acontece dentro de uma janela, e nada continua quando você fecha.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>AL3: a IA colabora</h3></header>
+<div class="quem"><span class="tag prog">A IA</span><p>Trabalha junto com você, passo a passo.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Conduz cada passo.</p></div>
+<p class="porque"><span>Por quê</span> Aqui a IA já precisa abrir arquivos e usar ferramentas. É o primeiro degrau em que o terminal faz diferença.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>AL4: a IA conduz, você revisa</h3></header>
+<div class="quem"><span class="tag prog">A IA</span><p>Prepara tudo, do começo ao fim da tarefa.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Confere antes de sair.</p></div>
+<p class="porque"><span>Por quê</span> Tarefa crítica para neste degrau: o dono confere o resultado antes de ele chegar ao cliente.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>AL5: a IA roda sozinha</h3></header>
+<div class="quem"><span class="tag prog">A IA</span><p>Roda o processo com horário, regra e alarme. O alarme chama você quando a tarefa sai da regra.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Lê o resumo e atende a exceção.</p></div>
+<p class="porque"><span>Por quê</span> Só chega aqui quem tem agentes, conexões com os sistemas e um terminal em que confia. Errou feio, o processo volta um degrau.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 3 peças da oficina</p>
+<h2>Motores, ferramentas e mecânicos: o que cada um faz</h2>
+<p class="sub">Cada animação abaixo é um exemplo ilustrativo de uma peça. Os nomes e as tarefas são inventados para mostrar a ideia; não são dados reais de uma empresa.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: o motor sozinho</span><button data-btn="" type="button">Pausar</button></div>
+<div class="motor">
+<p class="mb" data-at="1">Pergunta<br/><small>"Resuma as vendas da semana"</small></p>
+<p class="seta" data-at="1">→</p>
+<p class="mb mt" data-at="2">Motor de IA<br/><small>pensa e escreve</small></p>
+<p class="seta" data-at="2">→</p>
+<p class="mb" data-at="3">Texto pronto<br/><small>na janela do chat</small></p>
+</div>
+<p class="fimmotor" data-at="4">E para aqui. Quem copia, cola e envia ainda é você.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Peça 1</p>
+<h3>Os motores</h3>
+<p class="bom">São os modelos de IA que pensam, escrevem e analisam.</p>
+<p>Claude e GPT são exemplos. O motor é o que dá a inteligência, mas, sozinho, ele só conversa: recebe um texto e devolve outro. Trocar de motor é como trocar a marca do motor do carro: o resto da oficina continua.</p>
+<p class="analogia">Como no dia a dia: o motor é a força. Sem as ferramentas e sem um mecânico, ele fica ligado e o carro não sai do lugar.</p>
+<ul class="chips"><li>pensa e escreve</li><li>sozinho, só conversa</li><li>pode ser trocado</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Exemplo: o terminal em ação</span><button data-btn="" type="button">Pausar</button></div>
+<div class="term">
+<p class="tl" data-at="1">$ ia "feche o relatório de vendas"</p>
+<p class="tl" data-at="2">› abrindo vendas-semana.xlsx</p>
+<p class="tl" data-at="3">› consultando o sistema (API)</p>
+<p class="tl" data-at="4">› usando a agenda (MCP)</p>
+<p class="tl ok" data-at="5">✓ relatório salvo e enviado</p>
+</div>
+</div>
+<div class="jl-txt">
+<p class="num">Peça 2</p>
+<h3>As ferramentas</h3>
+<p class="bom">É o que liga o motor ao seu trabalho de verdade.</p>
+<p>Três delas: o terminal (a tela onde a IA abre arquivos e roda programas), as APIs (as portas pelas quais um sistema fala com outro) e o MCP (um padrão aberto para a IA usar ferramentas e dados). Entender o ecossistema de conexões é o que faz você escolher bem, em vez de depender de uma ferramenta gráfica só.</p>
+<p class="analogia">Como no dia a dia: as chaves, o elevador e o scanner da oficina. Sem elas, o mecânico sabe o que fazer mas não alcança o carro.</p>
+<ul class="chips"><li>terminal</li><li>APIs</li><li>MCP</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Exemplo: os mecânicos</span><button data-btn="" type="button">Pausar</button></div>
+<div class="mec">
+<p class="cartao" data-at="1">Mecânico das vendas<br/><small>monta o relatório</small></p>
+<p class="cartao" data-at="2">Mecânico do atendimento<br/><small>separa as dúvidas</small></p>
+<p class="cartao" data-at="3">Mecânico do estoque<br/><small>avisa o que acaba</small></p>
+</div>
+<p class="fimmotor" data-at="4">Você lê um resumo e atende só a exceção.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Peça 3</p>
+<h3>Os mecânicos</h3>
+<p class="bom">São os agentes de IA, cada um com a sua especialidade.</p>
+<p>Um agente é a IA com uma função, as ferramentas certas e regras do que pode fazer. A especialidade fica na mão dele, como na oficina. Você não aprende a consertar cada motor; aprende a dar a tarefa, o limite e o jeito de conferir.</p>
+<p class="analogia">Como no dia a dia: o dono não troca o óleo, mas sabe quanto custa, quanto demora e o que pedir ao mecânico.</p>
+<ul class="chips"><li>cada um com uma função</li><li>tem regras e limites</li><li>você revisa o resultado</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Motores</th><th>Ferramentas</th><th>Mecânicos</th></tr></thead>
+<tbody>
+<tr><th>O que são</th><td>os modelos de IA que pensam e escrevem</td><td>terminal, APIs e MCP</td><td>os agentes de IA</td></tr>
+<tr><th>Na oficina</th><td>a força do carro</td><td>as chaves e os equipamentos</td><td>quem conserta</td></tr>
+<tr><th>O que você decide</th><td>qual usar, e quando trocar</td><td>o que liga a quê</td><td>quem faz o quê, e até onde</td></tr>
+<tr><th>Se faltar</th><td>nada pensa</td><td>a IA só conversa</td><td>você faz tudo, com a IA ajudando</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de decidir</h2>
+<div class="questao">
+<h3 class="q-tit">1 Por que não ficar só no chat e nas ferramentas gráficas?</h3>
+<p class="sub">Dá para ficar, e muita coisa funciona assim. O limite é a dependência: cada ferramenta gráfica faz o que o fabricante decidiu, do jeito dele, e você acompanha as mudanças dele.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que a ferramenta gráfica dá</h3>
+<ul class="lista sim">
+<li><div><strong>Começo rápido</strong><span>quase sempre sem instalar nada.</span></div></li>
+<li><div><strong>Cara de produto pronto</strong><span>botões e telas que você já reconhece.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que o terminal e os agentes dão</h3>
+<ul class="lista sim">
+<li><div><strong>Autonomia</strong><span>você conecta o que quiser ao que quiser, em vez de esperar a tela certa.</span></div></li>
+<li><div><strong>Vantagem nos seus negócios</strong><span>quem entende as conexões constrói e automatiza o que o concorrente só vê no chat.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> comprar sempre o serviço pronto é prático, mas você paga o preço e o prazo do fornecedor. Saber o que é a oficina deixa você escolher quando comprar e quando montar.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit">2 Preciso virar programador?</h3>
+<p class="sub">Não. O papel do dono não é consertar. É entender a oficina o bastante para dar a tarefa, o limite e o jeito de conferir.</p>
+<div class="duas">
+<div class="bloco">
+<h3>O que fica com você</h3>
+<ul class="lista sim">
+<li><div><strong>Saber o que são as 3 peças</strong><span>motores, ferramentas e mecânicos.</span></div></li>
+<li><div><strong>Dizer o degrau de cada tarefa</strong><span>de AL1 a AL5.</span></div></li>
+<li><div><strong>Definir a regra e o alarme</strong><span>quando a IA pode rodar sozinha e quando chama você.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que fica com os mecânicos</h3>
+<ul class="lista">
+<li><div><strong>A execução de cada especialidade</strong><span>o trabalho detalhado, dentro da regra que você deu.</span></div></li>
+<li><div><strong>A construção das conexões</strong><span>com a ajuda de quem sabe, no começo.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> quem dirige a oficina não precisa trocar o motor, mas precisa saber ler a ordem de serviço.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de começar</p>
+<h2>O que você precisa ter, e o que esta página não promete</h2>
+<p class="sub"><strong>Para entender, basta ler.</strong> Para testar o pedido na sua IA, use um dos jeitos abaixo.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Uma tarefa sua em mente.</strong><span>Qualquer rotina que você repete: um relatório, um atendimento, uma conferência.</span></div></li>
+<li><div><strong>Acesso a uma IA de chat.</strong><span>Como o Claude ou o ChatGPT. Para o pedido da seção seguinte, nada mais.</span></div></li>
+<li><div><strong>Vontade de aprender no seu ritmo.</strong><span>A página não cobra conhecimento técnico.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>A página não promete</h3>
+<ul class="lista">
+<li><div><strong>Montar os agentes por você.</strong><span>Ela mostra o mapa. Construir cada peça é o próximo passo.</span></div></li>
+<li><div><strong>Resultado igual em todo negócio.</strong><span>Cada tarefa tem o seu degrau, e os exemplos são ilustrativos.</span></div></li>
+<li><div><strong>Dispensar a sua revisão.</strong><span>Mesmo no degrau mais alto, o alarme chama você quando algo sai da regra.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra a sua IA de chat (Claude, ChatGPT ou outra).</p></li>
+<li><p>Cole o pedido. A IA vai explicar a oficina em linguagem simples e fazer perguntas sobre as suas tarefas.</p></li>
+<li><p>Responda com 5 tarefas reais do seu negócio e leia em que degrau, de AL1 a AL5, cada uma está.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Eu sou dono, gerente ou executivo de uma empresa e não sou técnico. Me explique, como se eu dirigisse uma oficina, o que são os motores (os modelos de IA), as ferramentas (terminal, APIs e MCP) e os mecânicos (os agentes de IA). Depois use a escada de 5 degraus: AL1 eu faço sozinho; AL2 a IA ajuda; AL3 a IA colabora e eu conduzo cada passo; AL4 a IA conduz e eu reviso; AL5 a IA roda sozinha, com horário, regra e alarme. Me peça 5 tarefas reais do meu negócio, uma de cada vez, e diga em que degrau cada uma está hoje, qual seria o próximo degrau e o que faltaria para chegar lá (terminal, conexão com algum sistema, um agente). Não instale nem mude nada no meu computador sem o meu sim. No fim, me dê um resumo de uma página que eu possa mostrar à minha equipe.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem testar?</h3><p class="mut">Leia a escada e as 3 peças acima. É o suficiente para conversar com quem constrói.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: é uma página de leitura. O repositório é <a href="https://github.com/inematds/desbloqueio-do-terminal" target="_blank" rel="noopener">github.com/inematds/desbloqueio-do-terminal</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os arquivos e o processo estão no <a href="https://github.com/inematds/desbloqueio-do-terminal/blob/main/README.md" target="_blank" rel="noopener">README</a>. A escada AL1 a AL5 tem um kit próprio, o <a href="https://github.com/inematds/niveis-autonomia" target="_blank" rel="noopener">niveis-autonomia</a>.</p></div>
+</div>
+</div></div></section>
+
+<!-- VIDEO: explicavideo desbloqueio-do-terminal -->
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>O que está escrito nas fontes</h2>
+<div class="numeros">
+<div class="numero"><b>5</b><span>degraus na escada, de AL1 (você faz sozinho) a AL5 (a IA roda sozinha, com horário, regra e alarme). Fonte: kit niveis-autonomia do INEMA.</span></div>
+<div class="numero"><b>3</b><span>peças da oficina: motores, ferramentas e mecânicos. É a analogia desta página.</span></div>
+<div class="numero"><b>1 erro</b><span>grave, ou 3 correções grandes nas últimas 10 vezes, e a tarefa volta um degrau. Tarefa crítica para no AL4. Fonte: README do niveis-autonomia.</span></div>
+<div class="numero"><b>40 anos</b><span>de experiência em tecnologia, gestão de negócios e gestão de pessoas, citados pelo Nei na fala que originou o projeto (15/12/2026).</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes: kit niveis-autonomia (inematds/niveis-autonomia) e a fala do Nei registrada em fonte/transcript.txt do projeto. Esta página não traz estatística de mercado.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso saber programar?</summary><p>Não para entender e decidir. A página fala a língua de quem dirige o negócio. Montar as conexões fica, no começo, com os mecânicos (agentes) e com quem sabe construí-los.</p></details>
+<details><summary>Custa alguma coisa?</summary><p>A página e o pedido são grátis. Se você usar uma IA de chat paga, ela segue o seu plano. O pedido não instala nada.</p></details>
+<details><summary>O que é o terminal?</summary><p>É uma tela de texto onde você dá ordens ao computador. Para a IA, é a porta por onde ela abre arquivos, roda programas e se conecta a outras ferramentas.</p></details>
+<details><summary>O que é MCP?</summary><p>É um padrão aberto que permite à IA usar ferramentas e dados de fora, como a sua agenda ou um sistema da empresa, sempre com permissão.</p></details>
+<details><summary>Qual degrau eu devo buscar?</summary><p>Depende da tarefa. Tarefa crítica deve parar no AL4, com você revisando antes de sair. Rotina de baixo risco pode chegar ao AL5.</p></details>
+<details><summary>Isso substitui a minha equipe?</summary><p>Não é a proposta da página. A ideia é que a sua equipe deixe a execução repetitiva para os agentes e fique com a decisão, a revisão e a exceção.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Se você fechar o chat hoje, o que do seu negócio continua funcionando sozinho?</h2>
+<p>A oficina de IA, o terminal e a escada de 5 degraus são grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/niveis-autonomia" target="_blank" rel="noopener">A escada AL1 a AL5 (kit)</a><a href="https://github.com/inematds/desbloqueio-do-terminal/blob/main/README.md" target="_blank" rel="noopener">Como foi feita (README)</a><a href="https://github.com/inematds/desbloqueio-do-terminal" target="_blank" rel="noopener">O projeto no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Desbloqueio do Terminal · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/desbloqueio-do-terminal" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='desbloqueio-do-terminal-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
