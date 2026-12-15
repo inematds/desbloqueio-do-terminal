@@ -15,6 +15,10 @@ Ordem do Nei: "a gente vai fazer apenas **uma página explicativa**" e depois, n
 - Corpo do guia: `~/projetos/output/desbloqueio-do-terminal-guia/corpo.pt.html` (fonte), montado em `guia/index.html`, `guia/en/`, `guia/es/` (`novo-guia.py desbloqueio-do-terminal --monta|--idiomas`).
 - Imagens PT: `banner.jpg`, `banner-grade.jpg`, `hero.jpg`, `quem-dono.jpg` (as outras duas `quem-*` e os banners en/es estavam gerando pelo Codex: scripts `quem.sh` e `banners-idiomas.sh` na pasta do output do guia).
 
+## Atualização 13:20
+- Imagens conferidas. Guia PT/EN/ES e READMEs prontos e commitados (local, sem remoto). 1ª revisão independente: aprovado 7,5, defeitos corrigidos. `videos.md` tem os 3 pedidos `/explicavideo`.
+- Resta: OK do Nei para criar o repo PÚBLICO e publicar; conferência do revisor EN/ES; depois vídeos.
+
 ## Falta (nesta ordem)
 1. Conferir imagens (`quem-gerente`, `quem-executivo`, `banner-en/es`, `banner-grade-en/es`); olhar texto de cada banner.
 2. `python3 ~/projetos/wifi/scripts/pronto-para-revisar.py ~/projetos/desbloqueio-do-terminal` até PRONTO; prints 1366 e 420 px ao lado do modelo `confere-link`.
