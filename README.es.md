@@ -16,6 +16,21 @@ Guía completa (página explicativa): **https://inematds.github.io/desbloqueio-d
 
 El pedido completo está en la sección "En la práctica" de la guía.
 
+## Qué incluye el kit
+
+Este kit te ayuda a descubrir en qué peldaño de autonomía está cada tarea de tu negocio y a decidir qué delegar a la IA. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Instrucción para pegar en tu IA](guia/index.html)**: te pide cinco tareas reales de tu negocio y le indica a la IA que te diga en qué peldaño está cada una, cuál es el siguiente y qué falta para llegar ahí.
+- **[Escalera de 5 peldaños](guia/index.html)**: muestra qué haces tú y qué hace la IA en cada peldaño, desde hacerlo todo por tu cuenta hasta que la IA trabaja sola.
+- **[Mapa del taller de IA](guia/index.html)**: explica y compara los motores (modelos de IA), las herramientas (que conectan la IA con tu trabajo) y los mecánicos (agentes de IA).
+
+**Qué más incluye**
+
+- **[Instrucción en inglés y español](guia/en/index.html)**: incluye la misma instrucción lista para copiar en dos idiomas más, junto con la página traducida.
+- **[Videos del proyecto](guia/videos.json)**: reúne un video explicativo y un video corto, ambos en portugués, para que los veas en la misma página.
+
 ---
 
 ## El proceso, de principio a fin

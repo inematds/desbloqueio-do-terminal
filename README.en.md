@@ -16,6 +16,21 @@ Full guide (explainer page): **https://inematds.github.io/desbloqueio-do-termina
 
 The full prompt is in the "In practice" section of the guide.
 
+## What’s in the kit
+
+This kit helps you find out where each task in your business falls on the autonomy ladder and decide what to hand off to AI. Here’s what you get:
+
+**The main pieces**
+
+- **[A prompt you can paste into your AI](guia/index.html)**: asks you for five real tasks from your business and tells the AI to identify the current rung, the next rung, and what it would take to get there for each task.
+- **[The autonomy ladder in 5 rungs](guia/index.html)**: shows what you do and what the AI does on each rung, from doing everything yourself to having the AI run on its own.
+- **[A tour of the AI repair shop](guia/index.html)**: explains and compares engines (AI models), tools (what connects AI to your everyday work), and mechanics (AI agents).
+
+**What else is included**
+
+- **[The prompt in English and Spanish](guia/en/index.html)**: gives you the same prompt, ready to copy in two more languages, along with the translated page.
+- **[Project videos](guia/videos.json)**: includes an explainer and a short video, both in Portuguese, that you can watch right on the page.
+
 ---
 
 ## The process, start to finish

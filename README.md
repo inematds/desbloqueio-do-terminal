@@ -16,6 +16,21 @@ Guia completo (página explicativa): **https://inematds.github.io/desbloqueio-do
 
 O pedido completo está na seção "Na prática" do guia.
 
+## O que vem no kit
+
+Este kit serve para você descobrir em que degrau de autonomia está cada tarefa do seu negócio e decidir o que passar para a IA. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Pedido para colar na sua IA](guia/index.html)**: pede 5 tarefas reais suas e orienta a IA a dizer o degrau de hoje, o próximo e o que falta para chegar lá.
+- **[Escada de 5 degraus](guia/index.html)**: mostra o que você faz e o que a IA faz em cada degrau, do trabalho manual à IA que roda sozinha.
+- **[Mapa da oficina de IA](guia/index.html)**: explica e compara motores (modelos de IA), ferramentas (o que liga a IA ao trabalho) e mecânicos (agentes).
+
+**O que vem junto**
+
+- **[Pedido em inglês e espanhol](guia/en/index.html)**: traz o mesmo pedido pronto para copiar em mais dois idiomas, junto com a página traduzida.
+- **[Vídeos do projeto](guia/videos.json)**: reúne um vídeo explicativo e um vídeo curto, em português, para você assistir na própria página.
+
 ---
 
 ## O processo, do início ao fim
