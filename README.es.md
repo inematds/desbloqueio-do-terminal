@@ -16,6 +16,13 @@ Guía completa (página explicativa): **https://inematds.github.io/desbloqueio-d
 
 El pedido completo está en la sección "En la práctica" de la guía.
 
+## Cuánto cuesta
+
+La guía, la instrucción y los videos son gratuitos. Para probar la instrucción, necesitas acceso a un chat con IA, como Claude o ChatGPT. Si es de pago, sirve el plan que ya tienes: revisa el precio en el sitio oficial. El kit no cobra por uso.
+
+- **🧠 IA:** Explica el taller, te pregunta por 5 tareas tuyas, te dice en qué peldaño está cada una y hace un resumen. La conversación consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La página se abre en el navegador, sin instalar nada. Leer, copiar la instrucción y ver los videos no consume IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a descubrir en qué peldaño de autonomía está cada tarea de tu negocio y a decidir qué delegar a la IA. Para eso, recibes lo siguiente:

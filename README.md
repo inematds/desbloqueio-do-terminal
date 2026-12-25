@@ -16,6 +16,13 @@ Guia completo (página explicativa): **https://inematds.github.io/desbloqueio-do
 
 O pedido completo está na seção "Na prática" do guia.
 
+## Quanto custa
+
+O guia, o pedido e os vídeos são gratuitos. Para testar o pedido, você precisa ter acesso a uma IA de chat, como o Claude ou o ChatGPT. Se ela for paga, vale o plano que você já tem: confira o preço no site oficial. O kit não cobra por uso.
+
+- **🧠 IA:** Explica a oficina, pergunta sobre 5 tarefas suas, diz o degrau de cada uma e faz um resumo. A conversa gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** A página abre no navegador, sem instalar nada. Ler, copiar o pedido e ver os vídeos não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para você descobrir em que degrau de autonomia está cada tarefa do seu negócio e decidir o que passar para a IA. Para isso, você recebe:

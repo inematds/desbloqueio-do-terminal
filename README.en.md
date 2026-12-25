@@ -16,6 +16,13 @@ Full guide (explainer page): **https://inematds.github.io/desbloqueio-do-termina
 
 The full prompt is in the "In practice" section of the guide.
 
+## How much it costs
+
+The guide, the prompt, and the videos are free. To try the prompt, you need access to an AI chatbot, like Claude or ChatGPT. If it's a paid one, the plan you already have works: check the price on the official website. The kit doesn't charge for usage.
+
+- **🧠 AI:** Explains the repair shop, asks about 5 of your tasks, tells you which rung each one is on, and writes a summary. The conversation counts toward your plan's limit.
+- **⚙️ Software, no AI:** The page opens in your browser, with nothing to install. Reading, copying the prompt, and watching the videos doesn't use any AI.
+
 ## What’s in the kit
 
 This kit helps you find out where each task in your business falls on the autonomy ladder and decide what to hand off to AI. Here’s what you get:
